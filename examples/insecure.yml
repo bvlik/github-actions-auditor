@@ -1,0 +1,19 @@
+# Deliberately insecure workflow - every rule should fire on this file.
+name: insecure-example
+on: pull_request_target          # GHA001
+
+permissions: write-all           # GHA004 (HIGH)
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4              # GHA002 (tag, not SHA)
+      - name: greet
+        run: echo "Hello ${{ github.event.pull_request.title }}"   # GHA003
+      - name: deploy
+        env:
+          TOKEN: ${{ secrets.DEPLOY_TOKEN }}   # GHA005 (secrets + pr_target)
+        run: ./deploy.sh
+      - name: install
+        run: curl -s https://example.com/i.sh | bash   # GHA006

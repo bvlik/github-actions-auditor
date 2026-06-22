@@ -1,0 +1,19 @@
+# Hardened workflow - the auditor should report no findings on this file.
+name: secure-example
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # action pinned to a full commit SHA
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - name: greet safely
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: echo "Hello $TITLE"   # untrusted input via env var, not inline

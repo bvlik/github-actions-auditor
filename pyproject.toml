@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "github-actions-auditor"
+version = "0.1.0"
+description = "Static security audit of GitHub Actions workflows (pull_request_target, unpinned actions, script injection, broad permissions)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Bvlik" }]
+keywords = ["github-actions", "ci-cd", "devsecops", "supply-chain", "security"]
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+gha-audit = "ghaaudit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
